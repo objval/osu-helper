@@ -107,15 +107,23 @@ namespace {
         relax::relax_config_t rc{};
         rc.enabled = true;
         rc.hit_jitter_ms = c.cfg.hit_jitter_ms;
+        rc.timing_bias_ms = c.cfg.timing_bias_ms;
+        rc.bpm_jitter_scale = c.cfg.bpm_jitter_scale;
         rc.hold_center_k1 = c.cfg.hold_center_k1;
         rc.hold_spread_k1 = c.cfg.hold_spread_k1;
         rc.hold_center_k2 = c.cfg.hold_center_k2;
         rc.hold_spread_k2 = c.cfg.hold_spread_k2;
         rc.hold_floor = c.cfg.hold_floor;
         rc.hold_ceiling = c.cfg.hold_ceiling;
+        rc.bpm_hold_scale = c.cfg.bpm_hold_scale;
+        rc.error_chance = c.cfg.error_chance;
+        rc.error_multiplier = c.cfg.error_multiplier;
+        rc.release_jitter_ms = c.cfg.release_jitter_ms;
         rc.manual_offset_ms = c.cfg.manual_offset_ms;
         rc.bpm_alternate_threshold = c.cfg.bpm_alternate_threshold;
         rc.singletap_mode = c.cfg.singletap_mode;
+        rc.fatigue_rate = c.cfg.fatigue_rate;
+        rc.fatigue_max = c.cfg.fatigue_max;
 
         relax::update(c.rx, rc, c.game.cur_time, true, c.map,
                       static_cast<WORD>(c.cfg.left_key), static_cast<WORD>(c.cfg.right_key));
